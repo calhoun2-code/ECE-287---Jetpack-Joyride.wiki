@@ -3,7 +3,7 @@
 For ECE 287, we chose to recreate a similar game to the game "Jetpack Joyride." In the original game, it continues endlessly until you die, and you can collect power-ups throughout the game and gain different vehicles/jetpacks by collecting coins. However, for time and complexity reasons, we have decided to not include any power-ups or changes to the jetpack/vehicle, and instead repurposed what the coins do in our game.
 
 # Design
-This game consists of multiple Verilog files (i.e., game_control.v, coin_counter.v, hearts_lives.v, obstalce_draw.v, etc.) which are then instantiated into the top module, vga_driver_to_frame_buf.v. 
+The goal of our game is to reach the ending of the game, which is to escape the lab and reach the rocket, all while avoiding losing all three lives and collecting as much coins as you can, which speeds up the game depending on the amount of coins you have collected. This game consists of multiple Verilog files (i.e., game_control.v, coin_counter.v, hearts_lives.v, obstalce_draw.v, etc.) which are then instantiated into the top module, vga_driver_to_frame_buf.v. 
 
 ### Game's VGA
 
@@ -15,13 +15,14 @@ Our game is controlled using the buttons and switches on the FPGA board. We will
 * Reset: SW[0]
 
 ### Features
-* Hearts:
-* Coins:
-* Obstacles:
+* Hearts: There are three hearts/lives located within the top left corner of the screen, and when the character collides with an obstacle, you lose a heart. After a one-second delay, the game resumes again. If you lose all three lives, the game over screen pops up, and the game is over. To create this as code, we saved the hearts into a 2 bit register (output reg [1:0] hearts;) and for the delay, we implemented it within our game_control.v file, which controls any/all game logistics (i.e., player movement, obstacle movement, gravity, etc.) and set the delay as a parameter to be called on when the right conditions are met (parameter RESTART_DELAY = 28'd50000000;).
+* Coins: To create the randomized coin patterns and spawning pattern, we used a mix of for loops, LSFR's and always blocks. 
+* Obstacles: To create the randomized spawning pattern of the obstacles, we used a mix of for loops, LSFR's and always blocks.
   * Lasers:
   * Rockets:
-* Game-Over Screen:
-* Success Screen:
+* Game-Over Screen: Once you lose all your lives, a game over screen pops up and a small red border around the outside edge of the game. We created this in our game by
+* Success Screen: Once the player collides with the rocket at the end of the game, a you win screen pops up and a small green border around the outside edge of the game. We created this in our game by
+
 # Results & Conclusions
 Overall, I would say the game was successful in the sense that we provided a working, finished and similar game to the original in time. However, we believe we should've either started the project sooner or spent more time after hours in the lab, making sure we understood the harder parts of the code where we asked AI tools for help and support. If we were to redo this project, we would probably choose a different game, which is both challenging for us, however, with it still being doable for us, and rather with less help for the AI tool.
 
