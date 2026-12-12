@@ -26,6 +26,31 @@ Overall, I would say the game was successful in the sense that we provided a wor
 
 # Videos & Demos
 
+Background #1 of "scrolling" background:
+
+<img width="160" height="120" alt="lab w_door background" src="https://github.com/user-attachments/assets/4529d75b-10da-4044-874b-cb365c2660ee" />
+<img width="160" height="120" alt="lab w_no door background" src="https://github.com/user-attachments/assets/3974e6ba-ece8-4562-9841-16cab584c4f1" />
+
+Background #1 of "scrolling" background:
+
+<img width="160" height="120" alt="fish w_shark background" src="https://github.com/user-attachments/assets/71cbc7f2-e874-40a5-b236-fb70b3d6e169" />
+<img width="160" height="120" alt="fish w_turtle background" src="https://github.com/user-attachments/assets/32ba039c-4e75-443f-9512-0bdde10c99ef" />
+
+Background #1 of "scrolling" background:
+
+<img width="160" height="120" alt="cave background" src="https://github.com/user-attachments/assets/4973cf06-bd53-4746-985b-5cbe1b7039f7" />
+
+Ending background:
+
+<img width="160" height="120" alt="escape rocket" src="https://github.com/user-attachments/assets/63b67ce6-3104-4bc5-9a1f-39077c7d5728" />
+
+Progress Videos:
+
+
+Final Demo Video:
+[![Game Over](https://youtube.com)](https://www.youtube.com/watch?v=J-ur2Bq_Zfc)
+
+
 # Citations
 
 * Dr. Peter Jamieson (https://drpeterjamieson.com/) for the starter files: vga_driver.v, vga_driver_to_frame_buf.v, vga_frane.cnx, vga_frame_qip, vga_frame_bb.v, vga_frame_driver.v, vga_frame_inst.v, image.mif, c5_pin_model_dump.
