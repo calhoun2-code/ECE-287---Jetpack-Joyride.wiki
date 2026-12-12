@@ -3,6 +3,7 @@
 For ECE 287, we chose to recreate a similar game to the game "Jetpack Joyride." In the original game, it continues endlessly until you die, and you can collect power-ups throughout the game and gain different vehicles/jetpacks by collecting coins. However, for time and complexity reasons, we have decided to not include any power-ups or changes to the jetpack/vehicle, and instead repurposed what the coins do in our game.
 
 # Design
+This game consists of multiple Verilog files (i.e., game_control.v, coin_counter.v, hearts_lives.v, obstalce_draw.v, etc.) which are then instantiated into the top module, vga_driver_to_frame_buf.v. 
 
 ### Game's VGA
 
@@ -43,9 +44,6 @@ Background #1 of "scrolling" background:
 Ending background:
 
 <img width="160" height="120" alt="escape rocket" src="https://github.com/user-attachments/assets/63b67ce6-3104-4bc5-9a1f-39077c7d5728" />
-
-Progress Videos:
-
 
 Final Demo Video:
 * [Game Over Run](https://www.youtube.com/watch?v=J-ur2Bq_Zfc)
