@@ -48,7 +48,7 @@ Progress Videos:
 
 
 Final Demo Video:
-[![Game Over](https://youtube.com)](https://www.youtube.com/watch?v=J-ur2Bq_Zfc)
+[Game Over](https://www.youtube.com/watch?v=J-ur2Bq_Zfc)
 
 
 # Citations
