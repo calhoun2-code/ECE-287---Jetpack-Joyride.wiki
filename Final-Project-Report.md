@@ -74,5 +74,5 @@ Final Demo Video: Demo videos, showcasing the difference in the ending screens d
 
 * Dr. Peter Jamieson (https://drpeterjamieson.com/) for the starter files: vga_driver.v, vga_driver_to_frame_buf.v, vga_frane.cnx, vga_frame_qip, vga_frame_bb.v, vga_frame_driver.v, vga_frame_inst.v, image.mif, c5_pin_model_dump.
 * All color files (.mems or .v) for the images in our game were created by ChatGPT
-* Some lines of code in our Verilog files were also created with some help from ChatGPT
+* ChatGPT helped code a challenging part of the game and explained what and why it gave us that code for our issues
 * For the creation of the images for the player, obstacles, background, etc.: Piskel (https://www.piskelapp.com), a website allowing us to create our sprites by hand
