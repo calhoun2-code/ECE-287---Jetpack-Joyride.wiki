@@ -6,6 +6,14 @@ For ECE 287, we chose to recreate a similar game to the game "Jetpack Joyride." 
 The goal of our game is to reach the ending of the game, which is to escape the lab and reach the rocket, all while avoiding losing all three lives and collecting as much coins as you can, which speeds up the game depending on the amount of coins you have collected. This game consists of multiple Verilog files (i.e., game_control.v, coin_counter.v, hearts_lives.v, obstalce_draw.v, etc.) which are then instantiated into the top module, vga_driver_to_frame_buf.v. 
 
 ### Game's VGA
+The size of the game is 640 x 480 pixels, and to create the scrolling background of the game, we drew the different backgrounds on Piskel with the dimensions 160 x 120 pixels and we just scaled it up by four within our top module. We reduced the size of the background image and up scale it in the top module to reduce memory storage and reduce compile time.
+To create the scrolling effect of our game, we created a 10-bit register, called offset_px, which tracks how far the background has scrolled horizontally, and set a parameter for the background to move at a set speed of 3 pixels per frame (parameter [9:0] SPEED_PX_PER_FRAME = 10'd3;). We split the background images into tiles stored in the ROM, and instead of physically reading each image at a time, we use the positive frame tick/clock and the frame speed to instead change which pixels of the memory file of the backgrounds are being read.
+
+Backgrounds:
+* Normal underground laboratory: First image and tile in the ROM
+* Aquarium Wall inside laboratory: Second image and tile in the ROM
+* Lava Cave inside laboratory Third image and tile in the ROM
+* Outside Rocket (ending): This background/tile is only implemented and added to the rotation of the scrolling VGA when it satisfies the condition of rocket request == 1'b1, if not, this background is ignored and the VGA continues to use the three other backgrounds to create the continuous game effect.
 
 ### Controls
 Our game is controlled using the buttons and switches on the FPGA board. We will only be using the FPGA for the movement of the character(up, right and left) and the distance traveled (pixels...) on the seven-segment display. There is no down movement in the game; that is a set parameter/constraint of the game where you fall "naturally" due to gravity.
@@ -15,13 +23,22 @@ Our game is controlled using the buttons and switches on the FPGA board. We will
 * Reset: SW[0]
 
 ### Features
-* Hearts: There are three hearts/lives located within the top left corner of the screen, and when the character collides with an obstacle, you lose a heart. After a one-second delay, the game resumes again. If you lose all three lives, the game over screen pops up, and the game is over. To create this as code, we saved the hearts into a 2 bit register (output reg [1:0] hearts;) and for the delay, we implemented it within our game_control.v file, which controls any/all game logistics (i.e., player movement, obstacle movement, gravity, etc.) and set the delay as a parameter to be called on when the right conditions are met (parameter RESTART_DELAY = 28'd50000000;).
-* Coins: To create the randomized coin patterns and spawning pattern, we used a mix of for loops, LSFR's and always blocks. 
-* Obstacles: To create the randomized spawning pattern of the obstacles, we used a mix of for loops, LSFR's and always blocks.
-  * Lasers:
-  * Rockets:
-* Game-Over Screen: Once you lose all your lives, a game over screen pops up and a small red border around the outside edge of the game. We created this in our game by
-* Success Screen: Once the player collides with the rocket at the end of the game, a you win screen pops up with a small green border around the outside edge of the game. We created this in our game by
+* _Hearts_: There are three hearts/lives located within the top left corner of the screen, and when the character collides with an obstacle, you lose a heart. After a one-second delay, the game resumes again. If you lose all three lives, the game over screen pops up, and the game is over. To create this as code, we saved the hearts into a 2 bit register (output reg [1:0] hearts;) and for the delay, we implemented it within our game_control.v file, which controls any/all game logistics (i.e., player movement, obstacle movement, gravity, etc.) and set the delay as a parameter to be called on when the right conditions are met (parameter RESTART_DELAY = 28'd50000000;). Heart sprites have the dimensions of 16 x 16 pixels.
+
+***To create the random "spawning" of the coins and obstacles, we use LSFRs to randomize the order in which the coin patterns and obstacles will appear, and for loops to state which Y-coordinate they will appear at and the formation of it.***
+
+* _Coins_: To create the randomized coin patterns and spawning pattern, we used a mix of for loops, LSFR's and always blocks. Below are the different types of coin formations which can "spawn" within the game. Along with the obstacles, we use a for loop (i.e., for (i = 0; i < 100; i = i + 1)), which will go through the different formations at least once each before repeating in a different randomized order. 
+However, to create these coin formations, we first define the white block which will be our individual coins, and create this image by color matching the color to each individual pixel, and any unused pixels of the white block turn "transparent" (aka, we define within our code that any unused pixels used for the coin colors, just display the background VGA color instead, creating the "transparent" effect). Then, we defined a bigger white block of which could fit 100 coin transformations inside, and we used the same concepts we used for the individual coin color implementation. 
+  * Heart
+  * Square
+  * Star
+  * Phrase: "ECE 287"
+* _Obstacles_: To create the randomized spawning pattern of the obstacles, we used a mix of for loops, LSFR's and always blocks. The for loop we used looked like this, for (i = 0; i < 4; i = i + 1), which shows that it will each go through each variety of obstacle once before repeating the patten or random appearing obstacles. We determine when another obstacle can be randomized and shown by using a countdown register which will set a specific time/pixels moved before another obstacle appears (spawn_timer <= spawn_timer - 10'd1;). 
+  * Lasers: Some design, multiple variations of lasers (vary by color), and have dimensions of 30 x 90 pixels.
+  * Rockets: Along with the variety of lasers, rockets are "spawned" in at random, and have dimensions of 40 x 24 pixels.
+
+* _Game-Over Screen_: Once you lose all your lives, a game over screen pops up with a small red border around the outside edge of the game. We created this in our game by using an if statement to check how many hearts we have left (if hearts != 0, continue after a delay; else, end and show the game over screen along with a red border).
+* _Success Screen_: Once the player collides with the rocket at the end of the game, a you win screen pops up with a small green border around the outside edge of the game. We created this in our game by using conditional statements to only show the success screen pop-up and green border when all these conditions are true: the player still has a heart/life left, the distance traveled is greater than or equal to 8,0000, and the player collides with the pixels of the rocket. If even one of these conditions isn't met, the ending and success screen won't show up.
 
 # Results & Conclusions
 This document provides a basic overview of the elements and features of the game, Jetpack Joyride, and some more in-depth details about how we implemented and coded some of the more challenging parts of our game. It also provides any sources/inspiration we got and used while making our project. To sum up our project, we made an alternate version of the original game, Jetpack Joyride, which contains an ending after travelling a certain distance and replaces the option of power-ups and the change of jetpack with the speed boost of collecting a certain number of coins. If this project were to have been started a little bit earlier, we hopefully would've been able to implement power-ups and creating a closer match to the original game.
